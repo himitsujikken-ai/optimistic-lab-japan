@@ -286,8 +286,8 @@
       <p class="cart-empty">カートは空です</p>
     </div>
     <div class="cart-footer" id="cartFooter" style="display:none;">
-      <a href="#contact" class="btn-green btn-full" id="cartCheckout">お問い合わせ・ご注文</a>
-      <p class="cart-note">※ご注文はお問い合わせフォームより承ります</p>
+      <button class="btn-green btn-full" id="cartCheckout" onclick="checkout()">レジに進む</button>
+      <p class="cart-note">※Stripeの安全な決済ページに移動します</p>
     </div>
   </div>
   <div class="cart-overlay" id="cartOverlay"></div>
@@ -640,15 +640,30 @@
       cartOverlay.classList.remove('is-open');
     });
 
-    document.getElementById('cartCheckout').addEventListener('click', (e) => {
-      cartDrawer.classList.remove('is-open');
-      cartOverlay.classList.remove('is-open');
-      const msg = document.getElementById('message');
-      if (msg && cart.length > 0) {
-        const lines = cart.map(i => `・${i.name} ${i.price} × ${i.qty}`);
-        msg.value = '【ショップからのご注文】\n' + lines.join('\n') + '\n\nその他ご要望：\n';
+    /* ---- Stripe Checkout ---- */
+    async function checkout() {
+      const btn = document.getElementById('cartCheckout');
+      btn.disabled = true;
+      btn.textContent = '処理中...';
+
+      try {
+        const res = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: cart }),
+        });
+        const data = await res.json();
+        if (data.url) {
+          window.location.href = data.url;
+        } else {
+          throw new Error(data.error || '決済の準備に失敗しました');
+        }
+      } catch (err) {
+        alert('エラー: ' + err.message);
+        btn.disabled = false;
+        btn.textContent = 'レジに進む';
       }
-    });
+    }
 
     /* ---- Contact form ---- */
     function handleSubmit(e) {
