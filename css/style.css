@@ -204,6 +204,7 @@ a {
 }
 
 .hero-image {
+  position: relative;
   width: 100%;
   height: 70vh;
   min-height: 500px;
@@ -213,59 +214,78 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: brightness(1.25);
+}
+
+.hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.15) 0%,
+    rgba(255,255,255,0.05) 40%,
+    rgba(255,255,255,0.2) 100%
+  );
+  pointer-events: none;
 }
 
 .hero-content {
   position: absolute;
   bottom: 48px;
   left: 48px;
-  max-width: 520px;
-  background: rgba(5,40,18,0.85);
-  color: var(--cream);
-  padding: 40px 44px;
-  backdrop-filter: blur(8px);
+  max-width: 560px;
+  background: rgba(255,255,255,0.65);
+  color: #1a1a1a;
+  padding: 44px 48px;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid rgba(255,255,255,0.7);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.06);
 }
 
 .hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  font-weight: 500;
+  font-family: 'Noto Serif JP', 'Yu Mincho', '游明朝', serif;
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.2;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .hero-subtitle {
-  font-size: 0.95rem;
-  font-weight: 300;
-  letter-spacing: 0.08em;
+  font-family: 'Noto Serif JP', 'Yu Mincho', '游明朝', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   margin-bottom: 20px;
-  opacity: 0.9;
+  opacity: 1;
 }
 
 .hero-divider {
   width: 100%;
   height: 1px;
-  background: rgba(255,250,241,0.3);
+  background: rgba(0,0,0,0.15);
   margin-bottom: 20px;
 }
 
 .hero-description {
-  font-size: 0.82rem;
+  font-family: 'Noto Serif JP', 'Yu Mincho', '游明朝', serif;
+  font-size: 0.9rem;
   line-height: 2;
-  font-weight: 300;
-  opacity: 0.85;
+  font-weight: 400;
+  opacity: 0.95;
   margin-bottom: 20px;
 }
 
 .hero-tags {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   letter-spacing: 0.05em;
   padding-top: 16px;
-  border-top: 1px solid rgba(255,250,241,0.3);
+  border-top: 1px solid rgba(0,0,0,0.15);
   display: flex;
   gap: 12px;
-  opacity: 0.7;
+  opacity: 0.85;
 }
 
 .hero-dot {
